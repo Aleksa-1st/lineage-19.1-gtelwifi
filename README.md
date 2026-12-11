@@ -167,9 +167,24 @@ Clean installation, migration from other ROMs and full backup restoration using 
 
 ## Source code
 
-The Preview 1 kernel source and build configuration are available in the corresponding release assets.
+The Preview 2 source reconstruction bundle is publicly available.
 
-The complete modified Android 12L device tree, common device tree, vendor tree and ROM patches have not yet been published separately.
+- [Download Preview 2 source bundle](../../releases/download/preview-2/gtelwifi-preview2-source.tar.gz)
+- [Source bundle SHA-256](../../releases/download/preview-2/gtelwifi-preview2-source.tar.gz.sha256)
+- [Complete kernel source and configuration](../../releases/download/preview-1/gtelwifi-preview1-kernel-source.tar.gz)
+
+The bundle contains:
+
+- 1,141 pinned upstream revisions.
+- An inventory of 174 modified source paths.
+- Device and framework patches.
+- Linux 3.10.108 kernel configuration.
+- Vendor extraction instructions.
+- Build and packaging documentation.
+
+Proprietary binaries and private signing keys are excluded.
+
+Patch application has been verified. A fresh compilation and hardware test from the published bundle remain unverified.
 
 ## Reporting bugs
 

@@ -167,6 +167,42 @@ Clean installation, migration from other ROMs and full backup restoration using 
 
 ## Source code
 
+### Preview 2 source repositories
+
+- [Central manifest](https://github.com/Aleksa-1st/android_manifest_gtelwifi_preview2/tree/lineage-19.1-preview2) for the pinned checkout and build instructions.
+- [GTELWIFI device tree](https://github.com/Aleksa-1st/android_device_samsung_gtelwifi/tree/lineage-19.1-preview2) with its full upstream commit history.
+- [Linux 3.10.108 kernel patches](https://github.com/Aleksa-1st/android_kernel_samsung_gtel3g-preview2-patches/tree/lineage-19.1-preview2) for the pinned Samsung kernel.
+- [SCX35 common tree patches](https://github.com/Aleksa-1st/android_device_samsung_scx35-common-preview2-patches/tree/lineage-19.1-preview2) for the pinned common device tree.
+- [Vendor extraction](https://github.com/Aleksa-1st/android_vendor_samsung_gtelwifi-extraction/tree/lineage-19.1-preview2) for build definitions and instructions to obtain the required vendor files separately.
+
+The full-history forks retain their original upstream commits. The source-only patch repositories contain the Preview 2 changes, and the manifest applies them to the exact upstream revisions.
+
+### Build from the pinned sources
+
+Use a fresh directory on a Linux filesystem. Follow the central manifest README for the host prerequisites, pinned ARM GCC toolchain, and vendor file setup.
+
+```sh
+mkdir -p ~/gtelwifi-preview2
+cd ~/gtelwifi-preview2
+repo init -u https://github.com/Aleksa-1st/android_manifest_gtelwifi_preview2.git \
+  -b refs/heads/lineage-19.1-preview2 -m default.xml \
+  --partial-clone --no-clone-bundle --groups=default,-darwin
+repo sync -c --no-tags --fail-fast -j4
+python3 .repo/manifests/tools/apply-overlays.py "$PWD"
+```
+
+After setting up the pinned toolchain and vendor files, build the Wi-Fi model.
+
+```sh
+source build/envsetup.sh
+lunch lineage_gtelwifi-userdebug
+m bacon
+```
+
+A fresh build from these published repositories remains unverified.
+
+### Source archive
+
 The Preview 2 source reconstruction bundle is publicly available.
 
 - [Download Preview 2 source bundle](../../releases/download/preview-2/gtelwifi-preview2-source.tar.gz)

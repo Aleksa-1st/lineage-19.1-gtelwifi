@@ -3,35 +3,38 @@
 ![Android](https://img.shields.io/badge/Android-12L-3DDC84?logo=android&logoColor=white)
 ![LineageOS](https://img.shields.io/badge/LineageOS-19.1-167C80)
 ![Kernel](https://img.shields.io/badge/Kernel-3.10.108-blue)
-![Status](https://img.shields.io/badge/Status-Experimental-orange)
-![Downloads](https://img.shields.io/github/downloads/NikeDudeeGAMER/lineage-19.1-gtelwifi/total)
-![Release](https://img.shields.io/github/v/release/NikeDudeeGAMER/lineage-19.1-gtelwifi?include_prereleases)
 
-An unofficial LineageOS 19.1 port bringing Android 12L to the Samsung Galaxy Tab E 9.6 Wi-Fi (SM-T560).
+An unofficial Android 12L port for the ARMv7 Samsung Galaxy Tab E 9.6, build `20261218212000`. Google Apps are outside this release.
 
-The goal of this project is to extend the usability of the Galaxy Tab E while maintaining reasonable performance and hardware compatibility.
+## Final release
 
-**This project is currently in experimental development and is not recommended as a stable daily driver.**
+| Model | Required bootloader | Qualification | Downloads |
+|---|---|---|---|
+| SM-T560 (`gtelwifi`) | `T560XXU0APL1` | Final integrated manual smoke test passed | [ROM ZIP](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/download/lineage-19.1-final-20261218/lineage-19.1-20261218-UNOFFICIAL-gtelwifi-final.zip) · [SHA-256](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/download/lineage-19.1-final-20261218/lineage-19.1-20261218-UNOFFICIAL-gtelwifi-final.zip.sha256) |
+| SM-T561 (`gtel3g`) | `T561XXU0APE2` | **Experimental, Wi-Fi only, final build hardware-untested** | [ROM ZIP](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/download/lineage-19.1-final-20261218/lineage-19.1-20261218-UNOFFICIAL-gtel3g-experimental-wifi-only-untested.zip) · [SHA-256](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/download/lineage-19.1-final-20261218/lineage-19.1-20261218-UNOFFICIAL-gtel3g-experimental-wifi-only-untested.zip.sha256) |
 
-## Device compatibility
+[Release notes](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/tag/lineage-19.1-final-20261218) · [All checksums](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/download/lineage-19.1-final-20261218/SHA256SUMS.txt) · [Source reconstruction ZIP](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/download/lineage-19.1-final-20261218/SM-T560-T561-19.1-final-source-reconstruction.zip) · [Source SHA-256](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/download/lineage-19.1-final-20261218/SM-T560-T561-19.1-final-source-reconstruction.zip.sha256)
 
-| Specification | Details |
-|---|---|
-| Device | Samsung Galaxy Tab E 9.6 Wi-Fi |
-| Model | SM-T560 |
-| Codename | gtelwifi |
-| Required bootloader | T560XXU0APL1 |
-| Architecture | ARMv7 (32-bit) |
-| Android version | Android 12L |
-| API level | 32 |
-| ROM | LineageOS 19.1 |
-| Kernel | Linux 3.10.108 |
-| Experimental CPU ceiling | 1.536 GHz |
-| Tested recovery | TWRP 3.7.0_9-1 |
-| Google Apps | Not included |
-| Development status | Experimental |
+On the final SM-T560, the maintainer confirmed the launcher grid, Camera Photo pinch-to-zoom, audio, keyboard, YouTube and Jellyfin playback, recovery reboot and the offline charging screen. Earlier patched RC1 qualification covered HDR, hardware H.264 recording, microphone audio, offline charging, Bluetooth speaker reconnect, GPS positioning and NetworkStack compatibility.
 
-> **Warning:** The SM-T561 and SM-T560NU are not supported. Shared TWRP builds may identify the SM-T560 as `gtel3g`. Always verify your actual device model before installation.
+The Gralloc 2 preference reduced **average app launch latency by 59.7%** in repeatable SM-T560 patched RC1 A/B/A testing. The final build includes the qualified change. The final clean build was not separately benchmarked.
+
+## Known limitations
+
+- Both variants are userdebug builds using **permissive SELinux and public Android test keys**. Secure PIN, pattern and password enrollment is unsupported because a trusted Gatekeeper backend is unavailable.
+- SM-T560 GPS positioning works, but the receiver reported a date **1,024 weeks behind** in GPSTest. SM-T561 GPS remains unverified on hardware.
+- Bundled Camera Video zoom remains limited. Open Camera video zoom worked on SM-T560.
+- Heavier apps and YouTube playback controls can stutter. Hardware decoding depends on the stream format.
+- Two earlier SM-T560 charger-mode boots showed startup launcher ANRs. Normal reboot recovered. The screen recording notification thumbnail can be missing. Device-audio-only screen recording and adoptable-storage behavior on the final ZIP remain outside final qualification.
+
+## Installation
+
+1. Verify your exact model and bootloader. Shared TWRP builds can identify an SM-T560 as `gtel3g`. The SM-T560NU is outside this release.
+2. Back up Boot, System, Data and shared files off-device. Keep verified rollback media.
+3. Download the matching ZIP and compare its SHA-256. Use compatible TWRP.
+4. For a clean install, use **Factory Reset**, which removes apps and settings. Flash the verified model ZIP and complete Setup Wizard. Stop if the installer rejects the bootloader or partition layout.
+
+Host verification confirmed that both installers write Boot and System and preserve the existing recovery.
 
 ## Screenshots
 
@@ -39,57 +42,23 @@ The goal of this project is to extend the usability of the Galaxy Tab E while ma
 |---|---|---|
 | ![Android version](screenshots/03-android-version.png) | ![Android 12](screenshots/05-android-12-easter-egg.png) | ![Taskbar](screenshots/06-taskbar.png) |
 
-## Hardware and feature status
-
-The following results are based on testing performed on my own SM-T560 across development builds.
-
-| Feature | Status |
-|---|---|
-| System boot | Working |
-| Android 12L taskbar | Working |
-| Split-screen multitasking | Working |
-| Screen rotation | Working |
-| Wi-Fi | Working, stability issues remain |
-| Front and rear camera previews | Working |
-| Photo capture | Working |
-| Internal photo storage | Working |
-| Hardware H.264 decoding | Working |
-| Jellyfin playback | Tested |
-| Deep sleep | Working |
-| Wake from deep sleep | Working |
-| USB ADB | Working |
-| USB reconnection | Working |
-| Developer Options | Working during testing |
-| Application installation | Working during testing |
-| Setup Wizard | Requires further testing |
-| Bluetooth | Not fully working |
-| GPS | Not working |
-| Hardware HEVC decoding | Not working |
-| Camera video recording | Untested |
-| USB OTG | Requires further testing |
-| MTP | Requires further testing |
-| Headphone output | Untested |
-| Offline charging | Untested |
-
-## Downloads
+## Archived previews
 
 ### Preview 2 — December 11, 2026
 
-**Latest experimental release**
-
-- [Download ROM ZIP](https://github.com/NikeDudeeGAMER/lineage-19.1-gtelwifi/releases/download/preview-2/lineage-19.1-20261211-UNOFFICIAL-gtelwifi-preview2.zip)
-- [SHA-256 checksum](https://github.com/NikeDudeeGAMER/lineage-19.1-gtelwifi/releases/download/preview-2/lineage-19.1-20261211-UNOFFICIAL-gtelwifi-preview2.sha256)
-- [Release notes](https://github.com/NikeDudeeGAMER/lineage-19.1-gtelwifi/releases/tag/preview-2)
+- [Download ROM ZIP](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/download/preview-2/lineage-19.1-20261211-UNOFFICIAL-gtelwifi-preview2.zip)
+- [SHA-256 checksum](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/download/preview-2/lineage-19.1-20261211-UNOFFICIAL-gtelwifi-preview2.sha256)
+- [Release notes](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/tag/preview-2)
 
 ### Preview 1 — December 1, 2026
 
-- [Download ROM ZIP](https://github.com/NikeDudeeGAMER/lineage-19.1-gtelwifi/releases/download/preview-1/lineage-19.1-20261201-UNOFFICIAL-gtelwifi-preview1.zip)
-- [Kernel source and configuration](https://github.com/NikeDudeeGAMER/lineage-19.1-gtelwifi/releases/download/preview-1/gtelwifi-preview1-kernel-source.tar.gz)
-- [SHA-256 checksums](https://github.com/NikeDudeeGAMER/lineage-19.1-gtelwifi/releases/download/preview-1/SM-T560-preview1-SHA256SUMS.txt)
-- [Hardware test results](https://github.com/NikeDudeeGAMER/lineage-19.1-gtelwifi/releases/download/preview-1/SM-T560-preview1-test-results.txt)
-- [Release notes](https://github.com/NikeDudeeGAMER/lineage-19.1-gtelwifi/releases/tag/preview-1)
+- [Download ROM ZIP](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/download/preview-1/lineage-19.1-20261201-UNOFFICIAL-gtelwifi-preview1.zip)
+- [Kernel source and configuration](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/download/preview-1/gtelwifi-preview1-kernel-source.tar.gz)
+- [SHA-256 checksums](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/download/preview-1/SM-T560-preview1-SHA256SUMS.txt)
+- [Hardware test results](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/download/preview-1/SM-T560-preview1-test-results.txt)
+- [Release notes](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/tag/preview-1)
 
-## Changelog
+## Preview changelog
 
 ### Preview 2
 
@@ -124,48 +93,9 @@ For now, Linux 3.10.108 remains the preferred kernel because of its more reliabl
 
 A newer kernel may be reconsidered once these regressions are resolved.
 
-## Installation
-
-**Back up your data before proceeding.**
-
-1. Verify that your device is an SM-T560 with bootloader `T560XXU0APL1`.
-2. Back up your personal files and current installation using TWRP.
-3. Download the ROM ZIP and verify its SHA-256 checksum.
-4. Copy the ZIP to an external microSD card.
-5. Boot into TWRP recovery.
-6. Select **Install** and flash the downloaded ZIP.
-7. Reboot into the system after successful installation.
-
-Upgrading to Preview 2 has been verified on my own SM-T560 using TWRP 3.7.0_9-1.
-
-Clean installation, migration from other ROMs and full backup restoration using the exact Preview 2 ZIP require further testing.
-
-## Known issues
-
-- GPS daemon fails to start due to a missing `SSLv3_client_method` symbol.
-- Bluetooth functionality is incomplete.
-- Wi-Fi stability requires further testing.
-- Occasional UI stuttering and slow application launches.
-- Hardware HEVC decoding is unavailable.
-- Setup Wizard loop reported on Preview 1 requires further verification.
-- USB OTG stability requires additional testing.
-- Battery life and sustained thermal behavior are not fully verified.
-- Preview 1 used permissive SELinux and public Android test keys.
-
-## Development goals
-
-- [ ] Improve Setup Wizard reliability.
-- [ ] Fix Bluetooth functionality.
-- [ ] Improve Wi-Fi stability.
-- [ ] Investigate GPS compatibility.
-- [ ] Improve UI responsiveness.
-- [ ] Verify USB OTG and MTP functionality.
-- [ ] Perform extended battery and thermal testing.
-- [ ] Verify clean installation and backup restoration.
-- [ ] Publish the complete modified device trees and ROM patches.
-- [ ] Investigate newer kernel compatibility.
-
 ## Source code
+
+The [final reconstruction archive](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/releases/download/lineage-19.1-final-20261218/SM-T560-T561-19.1-final-source-reconstruction.zip) contains the pinned checkout, patches and both device trees. Its README documents the separately sourced vendor inputs and build steps. A clean rebuild from the archive has not been performed.
 
 ### Preview 2 source repositories
 
@@ -177,7 +107,7 @@ Clean installation, migration from other ROMs and full backup restoration using 
 
 The full-history forks retain their original upstream commits. The source-only patch repositories contain the Preview 2 changes, and the manifest applies them to the exact upstream revisions.
 
-### Build from the pinned sources
+### Build Preview 2 from the pinned sources
 
 Use a fresh directory on a Linux filesystem. Follow the central manifest README for the host prerequisites, pinned ARM GCC toolchain, and vendor file setup.
 
@@ -224,14 +154,14 @@ Patch application has been verified. A fresh compilation and hardware test from 
 
 ## Reporting bugs
 
-Please report reproducible bugs through [GitHub Issues](https://github.com/NikeDudeeGAMER/lineage-19.1-gtelwifi/issues) or the project's XDA Developers discussion thread.
+Please report reproducible bugs through [GitHub Issues](https://github.com/Aleksa-1st/lineage-19.1-gtelwifi/issues) or the project's XDA Developers discussion thread.
 
 Include the following information:
 
 - Exact device model.
 - Bootloader version.
 - TWRP version.
-- ROM preview version.
+- ROM version and ZIP SHA-256.
 - Installation method.
 - Description of the issue.
 - Steps to reproduce.
@@ -255,6 +185,7 @@ Hardware testing was performed on my own Samsung Galaxy Tab E SM-T560. Test resu
 
 ## Disclaimer
 
-This is an unofficial, experimental project and is not affiliated with Samsung or the official LineageOS project.
+This is an unofficial project and is not affiliated with Samsung or the official LineageOS project.
 
 Installing custom firmware may result in data loss or an unusable device. Always maintain a working backup before flashing.
+
